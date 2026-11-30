@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thermo Quest | Applied Thermodynamics</title>
+  <meta name="description" content="A friendly, interactive guide to applied thermodynamics.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Thermo Quest home">
+      <span class="brand-mark">∆</span>
+      <span><strong>THERMO</strong> QUEST</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#learn">Learn</a>
+      <a href="#lab">Lab</a>
+      <button class="nav-quiz" id="navQuiz">Quiz <span id="navStatus">0/10</span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> APPLIED THERMODYNAMICS</p>
+        <h1>Heat has rules.<br><em>Learn to read them.</em></h1>
+        <p class="hero-text">A visual field guide to energy, engines, matter and the everyday logic behind thermal systems.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#learn">Start exploring <b>→</b></a>
+          <button class="text-button" id="heroQuiz">Take a timed quiz <span>⏱</span></button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Animated thermodynamic system illustration">
+        <div class="orbit orbit-one"><span></span></div>
+        <div class="orbit orbit-two"><span></span></div>
+        <div class="engine-core">
+          <div class="heat-badge hot">HEAT<br><strong>+Q</strong></div>
+          <div class="piston">
+            <div class="piston-head"></div>
+            <div class="gas-particles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="work-badge">WORK<br><strong>+W</strong></div>
+        </div>
+        <p class="system-label">CONTROLLED SYSTEM</p>
+      </div>
+    </section>
+
+    <section class="progress-strip" aria-label="Learning progress">
+      <div><span>MODULES</span><strong id="moduleCount">5</strong></div>
+      <div><span>YOUR JOURNEY</span><strong id="progressText">0%</strong></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+    </section>
+
+    <section class="learn-section" id="learn">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> FIELD NOTES</p><h2>Choose a concept</h2></div>
+        <p>Start with the basics, then follow energy as it changes form.</p>
+      </div>
+
+      <div class="module-layout">
+        <aside class="module-list" aria-label="Thermodynamics modules">
+          <button class="module active" data-module="1"><span>01</span><div><small>FOUNDATIONS</small><strong>Systems & properties</strong></div><b>→</b></button>
+          <button class="module" data-module="2"><span>02</span><div><small>MATTER</small><strong>Liquids & vapors</strong></div><b>→</b></button>
+          <button class="module" data-module="3"><span>03</span><div><small>ENERGY</small><strong>The first law</strong></div><b>→</b></button>
+          <button class="module" data-module="4"><span>04</span><div><small>DIRECTION</small><strong>Entropy & 2nd law</strong></div><b>→</b></button>
+          <button class="module" data-module="5"><span>05</span><div><small>APPLICATION</small><strong>Engines & cycles</strong></div><b>→</b></button>
+        </aside>
+
+        <article class="lesson-card" id="lessonCard">
+          <div class="lesson-meta"><span id="lessonNumber">LESSON 01</span><span id="lessonTime">6 min</span></div>
+          <h3 id="lessonTitle">What is a thermodynamic system?</h3>
+          <p class="lesson-lead" id="lessonLead">First, draw an imaginary box around the part of the world you want to study.</p>
+
+          <div class="analogy" id="analogy">
+            <span class="analogy-icon">☕</span>
+            <div><small>EVERYDAY ANALOGY</small><p>A cup of coffee is the system. The room is the surroundings.</p></div>
+          </div>
+
+          <div class="key-grid" id="keyGrid"></div>
+
+          <div class="lesson-nav">
+            <button class="mark-button" id="markComplete">Mark as learned <span>✓</span></button>
+            <button class="next-button" id="nextModule">Next lesson <b>→</b></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab-section" id="lab">
+      <div class="lab-copy">
+        <p class="eyebrow light"><span></span> MINI LAB</p>
+        <h2>Push. Heat.<br>Watch the gas.</h2>
+        <p>Move the piston and heat the cylinder. Notice how pressure and temperature respond.</p>
+        <div class="formula"><span>IDEAL GAS</span><strong>PV = mRT</strong></div>
+      </div>
+
+      <div class="lab-console">
+        <div class="lab-readout">
+          <div><span>PRESSURE</span><strong id="pressureValue">2.0</strong><small>bar</small></div>
+          <div><span>TEMPERATURE</span><strong id="temperatureValue">300</strong><small>K</small></div>
+          <div><span>VOLUME</span><strong id="volumeValue">1.0</strong><small>L</small></div>
+        </div>
+        <div class="cylinder">
+          <div class="temperature-glow" id="temperatureGlow"></div>
+          <div class="cylinder-gas" id="cylinderGas">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="piston-lab" id="labPiston"><span></span></div>
+        </div>
+        <div class="lab-controls">
+          <label>PISTON <input id="volumeSlider" type="range" min="50" max="150" value="100"></label>
+          <label>HEAT <input id="heatSlider" type="range" min="250" max="700" value="300"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-panel">
+        <div class="quiz-start" id="quizStart">
+          <p class="eyebrow"><span></span> LIVE CHALLENGE</p>
+          <h2>How much heat<br>have you learned?</h2>
+          <p>10 questions · 60 seconds · instant feedback</p>
+          <button class="primary-button" id="startQuiz">Start the clock <b>→</b></button>
+        </div>
+
+        <div class="quiz-game" id="quizGame" hidden>
+          <div class="quiz-top">
+            <div><span>QUESTION</span><strong><b id="questionNumber">1</b>/10</strong></div>
+            <div class="timer-ring" id="timerRing"><strong id="timerText">60</strong><small>SEC</small></div>
+          </div>
+          <div class="question-progress"><span id="questionProgress"></span></div>
+          <h3 id="questionText"></h3>
+          <div class="answers" id="answers"></div>
+        </div>
+
+        <div class="quiz-result" id="quizResult" hidden>
+          <p class="eyebrow"><span></span> RUN COMPLETE</p>
+          <div class="score-ring"><strong id="scoreText">0</strong><small>/10</small></div>
+          <h3 id="resultTitle">Good start.</h3>
+          <p id="resultText"></p>
+          <button class="primary-button" id="restartQuiz">Try again <b>↻</b></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark">∆</span><span><strong>THERMO</strong> QUEST</span></div>
+    <p>APPLIED THERMODYNAMICS · MCE 111</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
