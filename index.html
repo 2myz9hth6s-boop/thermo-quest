@@ -18,6 +18,7 @@
     <nav aria-label="Main navigation">
       <a href="#learn">Learn</a>
       <a href="#lab">Lab</a>
+      <button class="nav-assistant" id="openAssistant">Ask AI</button>
       <button class="nav-quiz" id="navQuiz">Quiz <span id="navStatus">0/10</span></button>
     </nav>
   </header>
@@ -50,30 +51,27 @@
     </section>
 
     <section class="progress-strip" aria-label="Learning progress">
-      <div><span>MODULES</span><strong id="moduleCount">5</strong></div>
+      <div><span>CHAPTERS</span><strong id="moduleCount">5</strong></div>
       <div><span>YOUR JOURNEY</span><strong id="progressText">0%</strong></div>
       <div class="progress-track"><span id="progressBar"></span></div>
     </section>
 
     <section class="learn-section" id="learn">
-      <div class="section-heading">
-        <div><p class="eyebrow"><span></span> FIELD NOTES</p><h2>Choose a concept</h2></div>
-        <p>Start with the basics, then follow energy as it changes form.</p>
+        <div class="section-heading">
+        <div><p class="eyebrow"><span></span> FIELD NOTES</p><h2>Study one step at a time</h2></div>
+        <p>Follow the five chapters in order, or jump straight to any topic.</p>
       </div>
 
       <div class="module-layout">
-        <aside class="module-list" aria-label="Thermodynamics modules">
-          <button class="module active" data-module="1"><span>01</span><div><small>FOUNDATIONS</small><strong>Systems & properties</strong></div><b>→</b></button>
-          <button class="module" data-module="2"><span>02</span><div><small>MATTER</small><strong>Liquids & vapors</strong></div><b>→</b></button>
-          <button class="module" data-module="3"><span>03</span><div><small>ENERGY</small><strong>The first law</strong></div><b>→</b></button>
-          <button class="module" data-module="4"><span>04</span><div><small>DIRECTION</small><strong>Entropy & 2nd law</strong></div><b>→</b></button>
-          <button class="module" data-module="5"><span>05</span><div><small>APPLICATION</small><strong>Engines & cycles</strong></div><b>→</b></button>
+        <aside class="module-list" id="chapterList" aria-label="Thermodynamics chapters">
         </aside>
 
         <article class="lesson-card" id="lessonCard">
-          <div class="lesson-meta"><span id="lessonNumber">LESSON 01</span><span id="lessonTime">6 min</span></div>
+          <div class="lesson-meta"><span id="lessonNumber">CHAPTER 1 · TOPIC 1</span><span id="lessonTime">3 min</span></div>
+          <div class="topic-index" id="topicIndex" aria-label="Topics in this chapter"></div>
           <h3 id="lessonTitle">What is a thermodynamic system?</h3>
-          <p class="lesson-lead" id="lessonLead">First, draw an imaginary box around the part of the world you want to study.</p>
+          <p class="lesson-lead" id="lessonLead"></p>
+          <div class="lesson-explanation" id="lessonExplanation"></div>
 
           <div class="analogy" id="analogy">
             <span class="analogy-icon">☕</span>
@@ -83,8 +81,9 @@
           <div class="key-grid" id="keyGrid"></div>
 
           <div class="lesson-nav">
+            <button class="next-button previous-button" id="previousTopic">← Previous topic</button>
             <button class="mark-button" id="markComplete">Mark as learned <span>✓</span></button>
-            <button class="next-button" id="nextModule">Next lesson <b>→</b></button>
+            <button class="next-button" id="nextModule">Next topic <b>→</b></button>
           </div>
         </article>
       </div>
@@ -123,7 +122,7 @@
         <div class="quiz-start" id="quizStart">
           <p class="eyebrow"><span></span> LIVE CHALLENGE</p>
           <h2>How much heat<br>have you learned?</h2>
-          <p>10 questions · 60 seconds · instant feedback</p>
+          <p>10 fresh questions · 60 seconds · drawn across all five chapters</p>
           <button class="primary-button" id="startQuiz">Start the clock <b>→</b></button>
         </div>
 
@@ -147,6 +146,28 @@
       </div>
     </section>
   </main>
+
+  <aside class="assistant-panel" id="assistantPanel" aria-label="AI thermodynamics assistant" hidden>
+    <div class="assistant-header">
+      <div><small>YOUR STUDY BUDDY</small><strong>Thermo AI</strong></div>
+      <button class="assistant-close" id="closeAssistant" aria-label="Close assistant">×</button>
+    </div>
+    <div class="assistant-setup">
+      <label for="assistantKey">Gemini API key <span>Optional setup</span></label>
+      <input id="assistantKey" type="password" autocomplete="off" placeholder="Paste your Google AI Studio key">
+      <button id="saveAssistantKey">Save for this session</button>
+      <small>Your key stays in this browser session and is sent to Google for answers. It is never saved in this website or its GitHub repository.</small>
+    </div>
+    <div class="assistant-messages" id="assistantMessages" aria-live="polite">
+      <div class="chat-message assistant-message">Ask me about any chapter. I’ll explain it in beginner-friendly language and use examples.</div>
+    </div>
+    <form class="assistant-form" id="assistantForm">
+      <textarea id="assistantQuestion" rows="2" placeholder="What does entropy mean?" aria-label="Ask a thermodynamics question" required></textarea>
+      <button type="submit" aria-label="Send question">Send →</button>
+    </form>
+    <div class="assistant-status" id="assistantStatus">Add an API key to enable AI answers.</div>
+  </aside>
+  <button class="assistant-launcher" id="assistantLauncher" aria-label="Open AI study assistant">Ask <span>AI</span></button>
 
   <footer>
     <div class="brand"><span class="brand-mark">∆</span><span><strong>THERMO</strong> QUEST</span></div>
