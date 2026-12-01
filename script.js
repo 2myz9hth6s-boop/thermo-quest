@@ -6,8 +6,12 @@ const chapters = [
       { title: "Macroscopic and microscopic views", lead: "We can describe matter by its large-scale readings or by the motion of its tiny particles.", explanation: "The macroscopic view uses bulk properties such as temperature and pressure; this is classical thermodynamics. The microscopic view considers molecules and their statistics. For most engineering calculations in these notes, the bulk view is simpler and works very well.", analogy: "A crowd's average speed is a macroscopic description; following every person is microscopic.", keys: [["Macroscopic","Overall measurable behavior of a substance."],["Microscopic","Molecular structure and particle behavior."],["Classical thermodynamics","The bulk-property approach used in engineering."]] },
       { title: "Systems, boundaries and surroundings", lead: "Choose what you are studying; everything else becomes its surroundings.", explanation: "A system is a chosen quantity of matter or region in space. Its boundary separates it from the surroundings and may be fixed or moving. A closed system keeps the same mass, but energy can cross its boundary. An open system lets mass and energy cross. An isolated system exchanges neither mass nor energy.", analogy: "Gas in a sealed moving-piston cylinder is closed; a running turbine is open; a perfectly insulated sealed flask is an ideal isolated system.", keys: [["Closed system","Fixed mass; heat or work may cross."],["Open system","Mass and energy can cross its boundary."],["Isolated system","Neither mass nor energy crosses its boundary."]] },
       { title: "Property, state and process", lead: "Properties describe a system; its state is the snapshot made by those properties.", explanation: "Pressure, temperature and volume are properties. When enough independent properties are known, they identify the state. A process is what happens as the system moves from one state to another; a sequence that returns to the start is a cycle.", analogy: "A dashboard reading is a snapshot (state); the trip between two readings is a process.", keys: [["Property","A measurable characteristic of a system."],["State","The condition described by its properties."],["Process","A change from one state to another."]] },
+      { title: "Intensive and extensive properties", lead: "Some properties grow when you combine two samples; others stay the same.", explanation: "Mass, total volume and total energy are extensive: for two separate parts, the whole equals the sum of the parts. Pressure, temperature and specific volume are intensive: they do not depend on how much material you have. Dividing an extensive property by mass often gives an intensive specific property, such as v = V/m or u = U/m.", analogy: "Two identical bottles have twice the total water, but the water temperature stays the same.", keys: [["Extensive","Depends on system size and is additive."],["Intensive","Independent of system size."],["Specific property","An extensive property divided by mass."]] },
+      { title: "Units, mass and weight", lead: "Keep mass, force and units distinct; conversion mistakes can derail a correct method.", explanation: "Mass measures the amount of matter and is measured in kilograms. Weight is a force, W = mg, and depends on local gravity. Pressure is measured in Pa = N/m²; 1 kPa = 1000 Pa and 1 bar = 100 kPa. Specific volume uses m³/kg. Convert centimetres to metres before calculating areas or volumes.", analogy: "A bag has the same mass on Earth and the Moon, but its weight changes with gravity.", keys: [["Mass, m","Amount of matter, measured in kg."],["Weight, mg","Gravitational force, measured in N."],["Pressure unit","1 kPa = 1000 Pa; 1 bar = 100 kPa."]] },
       { title: "Specific volume and pressure", lead: "Specific volume tells us how much space each kilogram occupies; pressure tells how strongly a fluid pushes.", explanation: "Specific volume is total volume divided by mass, v = V/m. Pressure is force per area, P = F/A. In a gas, compressing it into less space generally raises its pressure. SI units are m³/kg for specific volume and pascals (Pa) for pressure.", analogy: "A tightly squeezed balloon has less space available to its gas and pushes harder on its walls.", keys: [["Specific volume, v","Volume per unit mass: V/m."],["Pressure, P","Force acting per unit area: F/A."],["SI units","m³/kg and Pa (N/m²), respectively."]] },
-      { title: "Temperature and the Zeroth Law", lead: "Temperature helps predict which way heat will flow; the Zeroth Law makes thermometers meaningful.", explanation: "If object A is in thermal equilibrium with C, and B is also in equilibrium with C, then A and B have the same temperature. This is the Zeroth Law. If two objects have different temperatures and touch, heat naturally flows from the hotter one to the colder one.", analogy: "A thermometer reaches the same thermal condition as your body, so its reading tells you your temperature.", keys: [["Temperature","A measure used to compare thermal condition."],["Thermal equilibrium","No net heat flow between objects in contact."],["Zeroth Law","Thermal equilibrium is transitive, enabling temperature measurement."]] }
+      { title: "Absolute, gauge and vacuum pressure", lead: "Pressure readings depend on whether they are measured from a vacuum or from the surrounding air.", explanation: "Absolute pressure starts at a perfect vacuum and is used in gas equations. Gauge pressure is measured relative to local atmospheric pressure. Above atmospheric pressure, Pabs = Patm + Pgauge. A vacuum pressure is below atmospheric, so Pabs = Patm − Pvacuum. Never put a gauge reading directly into PV = mRT.", analogy: "A tyre gauge reads pressure above the air already pressing on the tyre from outside.", keys: [["Absolute pressure","Measured from zero pressure (a perfect vacuum)."],["Gauge pressure","Difference above atmospheric pressure."],["Vacuum pressure","Amount below atmospheric pressure."]] },
+      { title: "Measuring pressure with liquid columns", lead: "A height difference in a manometer reveals a pressure difference.", explanation: "A stationary liquid column balances pressure through hydrostatic head: ΔP = ρgΔh. Use the manometer liquid's density, convert height to metres, and keep track of which side has higher pressure. For oil, specific gravity SG gives ρ = SG × 1000 kg/m³ approximately. A barometer uses a liquid column to measure atmospheric pressure.", analogy: "The side with greater gas pressure pushes the manometer liquid down on its side and up on the other.", keys: [["Hydrostatic head","Pressure difference ρgΔh."],["Specific gravity","Density relative to water."],["Barometer","Instrument for atmospheric pressure."]] },
+      { title: "Temperature scales and the Zeroth Law", lead: "Temperature helps predict which way heat will flow; the Zeroth Law makes thermometers meaningful.", explanation: "If object A is in thermal equilibrium with C, and B is also in equilibrium with C, then A and B have the same temperature. This is the Zeroth Law. Gas equations and Carnot formulas need absolute temperature: T(K) = T(°C) + 273.15. Heat naturally flows from a higher temperature to a lower one.", analogy: "A thermometer reaches the same thermal condition as your body, so its reading tells you your temperature.", keys: [["Temperature","A measure used to compare thermal condition."],["Thermal equilibrium","No net heat flow between objects in contact."],["Kelvin conversion","Add 273.15 to a Celsius temperature."]] },
     ]
   },
   {
@@ -16,6 +20,7 @@ const chapters = [
       { title: "Pure substances and mixtures", lead: "A pure substance has the same chemical identity throughout, even when it has more than one phase.", explanation: "Water that is partly liquid and partly steam is still a pure substance because both phases are H₂O. A liquid-vapor mixture has saturated liquid and saturated vapor portions; the vapor quality tells us what fraction of its mass is vapor.", analogy: "A glass containing liquid water and water vapor is still made of one chemical substance.", keys: [["Pure substance","Fixed chemical composition throughout."],["Saturated liquid","Liquid just about to vaporize."],["Quality, x","Vapor mass divided by total mixture mass."]] },
       { title: "Reading a temperature-enthalpy diagram", lead: "A T-h diagram maps how temperature and enthalpy change as a substance is heated.", explanation: "Enthalpy is a useful energy property, h = u + Pv. On a temperature-enthalpy diagram, a dome commonly separates liquid, two-phase mixture and superheated-vapor regions. The saturated-liquid line is the left edge; the saturated-vapor line is the right edge.", analogy: "Like a map, the diagram lets you locate a substance's state and see what heating does to it.", keys: [["Enthalpy, h","Specific internal energy plus pressure-volume energy."],["Saturation dome","Region showing liquid-vapor mixtures."],["Superheated vapor","Vapor hotter than its saturation temperature at that pressure."]] },
       { title: "Steam properties in the mixed region", lead: "Inside the liquid-vapor mixture, quality lets us calculate properties between saturated-liquid and saturated-vapor values.", explanation: "For a mixture, x = mᵥ/(m𝒇+mᵥ). A specific property y (such as v, u or h) is y = y𝒇 + x(y𝒈 − y𝒇), often written y = y𝒇 + xy𝒇𝒈. Here f means saturated liquid and g means saturated vapor. Quality is only defined inside the two-phase region.", analogy: "If 30% of the mixture mass is vapor, its quality is x = 0.30; the remaining 70% is liquid.", keys: [["Quality, x","Mass fraction that is vapor; between 0 and 1."],["y𝒇","Property of saturated liquid."],["y𝒈","Property of saturated vapor."]] },
+      { title: "How to use steam tables", lead: "Steam tables are property maps: identify the phase first, then read the matching row and column.", explanation: "Start with two independent known properties, such as pressure and temperature. Compare the temperature with the saturation temperature at that pressure. At saturation, a quality value identifies a wet mixture; quality 0 is saturated liquid and quality 1 is dry saturated vapor. Above saturation temperature the state is superheated, so use the superheated table. Interpolate between rows when needed.", analogy: "First choose the right map of the region, then read the coordinates; using a superheated table for wet steam is like using the wrong map.", keys: [["Saturated table","Liquid-vapor boundary properties."],["Superheated table","Properties beyond the saturated-vapor line."],["Interpolation","Estimate between neighboring table values."]] },
       { title: "Equations of state", lead: "An equation of state links pressure, temperature and volume for a material.", explanation: "For an ideal gas, PV = mRT, or in specific form Pv = RT. P is absolute pressure, V is volume, m is mass, R is the gas-specific constant, and T must be absolute temperature in kelvin. Real gases may need more accurate equations or property tables, especially near phase change.", analogy: "The equation acts like a rule connecting three dashboard readings: pressure, size and temperature.", keys: [["Ideal gas","A useful simplified model for many gases."],["R","Specific gas constant for the gas."],["Kelvin","Absolute temperature scale used in gas equations."]] }
     ]
   },
@@ -64,6 +69,89 @@ const chapters = [
 const topicRecords = chapters.flatMap((chapter, chapterIndex) => chapter.topics.map((topic, topicIndex) => ({
   ...topic, chapterIndex, topicIndex, id: `${chapterIndex}-${topicIndex}`, chapterTitle: chapter.title, icon: chapter.icon
 })));
+const chapterWalkthroughs = [
+  "Start every problem by naming the system and drawing its boundary. Decide whether mass can cross it, then list the properties that describe its state. Keep mass separate from weight, use absolute temperature in gas equations, and convert all measurements to consistent SI units. Extensive quantities such as total volume grow with system size; intensive quantities such as pressure do not. For a liquid column, pressure difference comes from density, gravity and height, not from the container's shape.",
+  "A pure substance can contain more than one phase and still keep the same chemical identity. Locate the state on the T-h diagram or in the correct steam table before choosing a formula. At a known pressure, compare temperature with saturation temperature: below it is compressed liquid, at saturation may be a two-phase mixture, and above it is superheated vapor. In a wet mixture, quality is a mass fraction. Use saturated liquid and vapor table values, then interpolate properties with y = yf + x(y g − yf).",
+  "For energy problems, choose a sign convention and keep it throughout: heat into the system is positive and work done by it is positive. Write the First Law before simplifying it. For closed systems, Q − W = change in total energy; for a complete cycle, the net stored-energy change is zero. For boundary work use the area under the P-V curve. For open steady-flow devices, include mass-flow energy, enthalpy, kinetic energy and height energy; simplify only terms the problem says to neglect.",
+  "The First Law accounts for how much energy moves; the Second Law tells which direction a process can naturally go and limits useful work. Heat flows naturally from hot to cold. Entropy is a property, while entropy generation measures irreversibility. For an ideal gas, use absolute temperatures in the logarithms. For a heat engine, calculate net work from heat in minus heat out. Compare its efficiency with the Carnot limit using reservoir temperatures in kelvin.",
+  "A cycle returns its working fluid to its initial state, but heat and work still cross the plant boundary during the cycle. Trace each device in order and label what happens to pressure, temperature and phase. A steam Rankine plant pumps liquid, adds boiler heat, expands steam through a turbine, then rejects heat in a condenser. A gas-turbine Brayton cycle compresses air, adds heat, expands hot gas, and rejects exhaust. A combined cycle reuses the gas turbine's hot exhaust to raise steam for another turbine."
+];
+
+const workedExamples = {
+  "Specific volume and pressure": {
+    title: "Piston pressure from the notes",
+    prompt: "A force of 1600 N acts uniformly on an 8 cm diameter piston. Find the pressure.",
+    steps: ["Convert the diameter: d = 8 cm = 0.08 m.","Find the circular area: A = πd²/4 = 0.00503 m².","Divide force by area: P = F/A = 1600/0.00503 ≈ 318,300 Pa."],
+    result: "P ≈ 318 kPa. The small piston area makes the pressure much larger than the applied force value might suggest."
+  },
+  "Measuring pressure with liquid columns": {
+    title: "Oil-column pressure from the notes",
+    prompt: "Oil with specific gravity 0.8 stands 80 cm deep. Find the gauge pressure at the bottom.",
+    steps: ["Convert SG to density: ρ ≈ 0.8 × 1000 = 800 kg/m³.","Convert the depth: h = 0.80 m.","Use ΔP = ρgh = 800 × 9.81 × 0.80."],
+    result: "ΔP ≈ 6.28 kPa gauge. Add atmospheric pressure only if an absolute pressure is requested."
+  },
+  "Steam properties in the mixed region": {
+    title: "Dryness fraction from the notes",
+    prompt: "A mixture contains 1.5 kg of liquid water suspended with 50 kg of steam. Find its quality.",
+    steps: ["Total mixture mass = 1.5 + 50 = 51.5 kg.","Vapor mass fraction: x = mvapor/mtotal = 50/51.5.","Keep quality between 0 and 1; multiply by 100 for a percentage."],
+    result: "x ≈ 0.971, so about 97.1% of the mixture mass is vapor. The remaining 2.9% is liquid."
+  },
+  "How to use steam tables": {
+    title: "Dry saturated steam in a vessel",
+    prompt: "The notes give a 0.03 m³ vessel containing dry saturated steam at 17 bar. The stated results are 0.275 kg and 718 kJ.",
+    steps: ["At 17 bar, read saturated-vapor specific volume vg and enthalpy hg from the steam table.","Use m = V/vg to find the steam mass.","Use total enthalpy H = m hg. Do not mix specific enthalpy (kJ/kg) with total enthalpy (kJ)."],
+    result: "The lecture note reports m = 0.275 kg and H = 718 kJ. The exact table row and interpolation determine the intermediate values."
+  },
+  "Equations of state": {
+    title: "Find a gas constant from measured properties",
+    prompt: "The notes give 1.5 kg of gas in 1.17 m³ at 300 K and 200 kPa. Find its specific gas constant.",
+    steps: ["Rearrange PV = mRT to R = PV/(mT).","Substitute consistent units: R = (200 kPa × 1.17 m³)/(1.5 kg × 300 K).","Remember 1 kPa·m³ = 1 kJ."],
+    result: "R ≈ 0.520 kJ/(kg·K), which is close to methane's specific gas constant."
+  },
+  "Expansion and compression work": {
+    title: "Constant-pressure expansion from the notes",
+    prompt: "A fluid at 700 kPa expands at constant pressure from 0.28 m³ to 1.68 m³.",
+    steps: ["For constant pressure, W = P(V₂ − V₁).","Volume change: ΔV = 1.68 − 0.28 = 1.40 m³.","W = 700 kPa × 1.40 m³."],
+    result: "W = 980 kJ done by the fluid. A kPa·m³ is a kJ."
+  },
+  "The First Law of Thermodynamics": {
+    title: "Energy balance from the notes",
+    prompt: "A closed system receives 2500 kJ/kg of heat and sends 1400 kJ/kg of work out.",
+    steps: ["Write ΔE = Q − W with heat in and work out positive.","Substitute: ΔE = 2500 − 1400.","A positive result means the system's total energy increased."],
+    result: "ΔE = +1100 kJ/kg. If kinetic and potential energy changes are negligible, this is the internal-energy increase."
+  },
+  "Useful consequences of the First Law": {
+    title: "Paddle-wheel tank example",
+    prompt: "A rigid tank starts at 800 kJ internal energy, loses 500 kJ of heat, and has 100 kJ of paddle-wheel work done on it.",
+    steps: ["Heat leaves: Q = −500 kJ. Work is done on the gas, so work done by the system is W = −100 kJ.","Apply ΔU = Q − W = −500 − (−100).","Add the change to the starting internal energy."],
+    result: "ΔU = −400 kJ, so Ufinal = 400 kJ. The paddle adds some energy, but the heat loss is larger."
+  },
+  "Polytropic gas processes": {
+    title: "Polytropic expansion from the notes",
+    prompt: "A gas expands from 0.05 m³ at 6.9 bar to 0.08 m³, following PV^1.2 = constant.",
+    steps: ["Convert pressure: P₁ = 690 kPa. Find P₂ = P₁(V₁/V₂)^n ≈ 393 kPa.","Use W = (P₂V₂ − P₁V₁)/(1 − n).","Substitute: W ≈ (393×0.08 − 690×0.05)/(1−1.2) kJ."],
+    result: "W ≈ 15.4 kJ by the gas. Positive work is consistent with expansion."
+  },
+  "First Law for open systems": {
+    title: "Steam-turbine output from the notes",
+    prompt: "Steam enters at 3000 kJ/kg and 28 m/s, leaves at 2200 kJ/kg and 180 m/s, at 3500 kg/h. Neglect heat and height changes.",
+    steps: ["Convert flow: ṁ = 3500/3600 ≈ 0.972 kg/s.","Specific turbine work ≈ (h₁−h₂) + (V₁²−V₂²)/2000 kJ/kg.","Power = ṁ × specific work."],
+    result: "The estimate is about 763 kW output. The enthalpy drop supplies most of the work; the faster exit reduces it slightly."
+  },
+  "Entropy change of an ideal gas": {
+    title: "Two-step air entropy example from the notes",
+    prompt: "0.3 kg of air starts at 350 kPa and 35°C, is heated at constant volume to 700 kPa, then at constant pressure until V = 0.2289 m³.",
+    steps: ["Convert T₁ = 308.15 K. At constant volume, doubling pressure doubles absolute temperature: T₂ = 616.3 K.","For step 1 use ΔS₁ = m cv ln(T₂/T₁), with cv ≈ 0.718 kJ/(kg·K).","For step 2 find T₃ = P V₃/(mR) ≈ 930 K, then use ΔS₂ = m cp ln(T₃/T₂), with cp ≈ 1.005 kJ/(kg·K)."],
+    result: "Approximately ΔS₁ = 0.149 kJ/K and ΔS₂ = 0.124 kJ/K; total entropy increases by about 0.273 kJ/K. Small differences come from rounded air properties."
+  },
+  "Carnot efficiency": {
+    title: "Carnot-engine example from the notes",
+    prompt: "A Carnot engine receives 500 kJ per cycle at 652°C and rejects heat at 30°C.",
+    steps: ["Convert reservoir temperatures: TH = 925.15 K and TL = 303.15 K.","Find η = 1 − TL/TH ≈ 0.672.","Work per cycle W = ηQH; rejected heat QL = QH − W."],
+    result: "The ideal efficiency is about 67.2%; work is about 336 kJ/cycle and heat rejected about 164 kJ/cycle."
+  }
+};
+
 const completedTopics = new Set(JSON.parse(localStorage.getItem("thermoQuestCompleted") || "[]"));
 let activeChapter = 0;
 let activeTopic = 0;
@@ -77,6 +165,56 @@ function renderChapters() {
     activeChapter = Number(button.dataset.chapter);
     activeTopic = 0;
     renderLesson();
+  }));
+}
+
+function renderConceptAnimation() {
+  const stage = document.getElementById("conceptAnimation");
+  const scenes = [
+    `<div class="scene-heading"><small>MOVE THE BOUNDARY</small><strong>What can cross the system edge?</strong></div><div class="boundary-demo" data-mode="closed"><div class="system-box"><b>SYSTEM</b><div class="scene-particles"><i></i><i></i><i></i><i></i></div><span class="mass-arrow">MASS →</span></div><span class="heat-arrow">HEAT ↔</span><span class="work-arrow">WORK ↔</span><span class="outside-label">SURROUNDINGS</span></div><div class="scene-controls"><button data-boundary-mode="closed" class="active">Closed</button><button data-boundary-mode="open">Open</button><button data-boundary-mode="isolated">Isolated</button></div><p class="scene-caption" id="sceneCaption">Same mass stays inside; heat and work may cross.</p>`,
+    `<div class="scene-heading"><small>ADD OR REMOVE HEAT</small><strong>Follow water through a phase change</strong></div><div class="phase-demo" data-phase="liquid"><div class="phase-vessel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong id="phaseLabel">LIQUID WATER</strong><span class="phase-energy">+ HEAT</span></div><div class="scene-controls"><button data-phase-mode="solid">Ice</button><button data-phase-mode="liquid" class="active">Liquid</button><button data-phase-mode="vapor">Steam</button></div><p class="scene-caption" id="sceneCaption">At boiling, heat changes phase while saturation temperature stays steady.</p>`,
+    `<div class="scene-heading"><small>ENERGY IN · WORK OUT</small><strong>A gas pushes the piston as it expands</strong></div><div class="energy-demo" data-energy-mode="expand"><div class="energy-cylinder"><div class="energy-gas"><i></i><i></i><i></i><i></i><i></i></div><div class="energy-piston"></div></div><span class="energy-heat">Q IN</span><span class="energy-work">W OUT</span></div><div class="scene-controls"><button data-energy-mode="expand" class="active">Heat & expand</button><button data-energy-mode="compress">Compress</button></div><p class="scene-caption" id="sceneCaption">Expansion does work on the surroundings; the First Law balances the energy.</p>`,
+    `<div class="scene-heading"><small>THE NATURAL DIRECTION</small><strong>Heat spreads from hot to cold</strong></div><div class="entropy-demo" data-entropy-mode="natural"><div class="reservoir hot-reservoir"><b>HOT</b><i></i><i></i><i></i></div><div class="entropy-arrow">HEAT →</div><div class="reservoir cold-reservoir"><b>COLD</b><i></i><i></i><i></i></div></div><div class="scene-controls"><button data-entropy-mode="natural" class="active">Let heat flow</button><button data-entropy-mode="refrigerator">Reverse it with work</button></div><p class="scene-caption" id="sceneCaption">Heat flows hot-to-cold spontaneously; a refrigerator needs work to reverse that flow.</p>`,
+    `<div class="scene-heading"><small>FOLLOW THE WORKING FLUID</small><strong>A power cycle returns to its start</strong></div><div class="cycle-demo" data-cycle-mode="steam"><div class="cycle-node node-top"><b id="cycleTop">BOILER</b><span>heat in</span></div><div class="cycle-node node-right"><b id="cycleRight">TURBINE</b><span>work out</span></div><div class="cycle-node node-bottom"><b id="cycleBottom">CONDENSER</b><span>heat out</span></div><div class="cycle-node node-left"><b id="cycleLeft">PUMP</b><span>work in</span></div><div class="cycle-orbit"></div></div><div class="scene-controls"><button data-cycle-mode="steam" class="active">Steam plant</button><button data-cycle-mode="gas">Gas turbine</button></div><p class="scene-caption" id="sceneCaption">Heat is added, useful work is produced, and remaining heat is rejected.</p>`
+  ];
+  stage.innerHTML = scenes[activeChapter];
+
+  stage.querySelectorAll("[data-boundary-mode]").forEach(button => button.addEventListener("click", () => {
+    const mode = button.dataset.boundaryMode;
+    stage.querySelector(".boundary-demo").dataset.mode = mode;
+    stage.querySelectorAll("[data-boundary-mode]").forEach(item => item.classList.toggle("active", item === button));
+    stage.querySelector("#sceneCaption").textContent = {
+      closed: "Same mass stays inside; heat and work may cross.",
+      open: "Mass, heat and work can cross this control boundary.",
+      isolated: "Neither mass nor energy crosses the ideal insulated boundary."
+    }[mode];
+  }));
+  stage.querySelectorAll("[data-phase-mode]").forEach(button => button.addEventListener("click", () => {
+    const mode = button.dataset.phaseMode;
+    stage.querySelector(".phase-demo").dataset.phase = mode;
+    stage.querySelectorAll("[data-phase-mode]").forEach(item => item.classList.toggle("active", item === button));
+    stage.querySelector("#phaseLabel").textContent = { solid: "ICE", liquid: "LIQUID WATER", vapor: "WATER VAPOR" }[mode];
+    stage.querySelector("#sceneCaption").textContent = mode === "liquid" ? "At boiling, added heat changes phase while saturation temperature stays steady." : "Heating changes particle motion and can move the substance into another phase.";
+  }));
+  stage.querySelectorAll("[data-energy-mode]").forEach(button => button.addEventListener("click", () => {
+    const mode = button.dataset.energyMode;
+    stage.querySelector(".energy-demo").dataset.energyMode = mode;
+    stage.querySelectorAll("[data-energy-mode]").forEach(item => item.classList.toggle("active", item === button));
+    stage.querySelector("#sceneCaption").textContent = mode === "expand" ? "Expansion does work on the surroundings; the First Law balances the energy." : "Compression work is done on the gas; its energy and often its temperature rise.";
+  }));
+  stage.querySelectorAll("[data-entropy-mode]").forEach(button => button.addEventListener("click", () => {
+    const mode = button.dataset.entropyMode;
+    stage.querySelector(".entropy-demo").dataset.entropyMode = mode;
+    stage.querySelectorAll("[data-entropy-mode]").forEach(item => item.classList.toggle("active", item === button));
+    stage.querySelector("#sceneCaption").textContent = mode === "natural" ? "Heat flows hot-to-cold spontaneously; a refrigerator needs work to reverse that flow." : "Work input lets a refrigerator move heat from cold to hot; total entropy still cannot decrease.";
+  }));
+  stage.querySelectorAll("[data-cycle-mode]").forEach(button => button.addEventListener("click", () => {
+    const mode = button.dataset.cycleMode;
+    stage.querySelector(".cycle-demo").dataset.cycleMode = mode;
+    stage.querySelectorAll("[data-cycle-mode]").forEach(item => item.classList.toggle("active", item === button));
+    const labels = mode === "steam" ? ["BOILER", "TURBINE", "CONDENSER", "PUMP"] : ["HEATER", "TURBINE", "EXHAUST", "COMPRESSOR"];
+    ["cycleTop", "cycleRight", "cycleBottom", "cycleLeft"].forEach((id, index) => { stage.querySelector(`#${id}`).textContent = labels[index]; });
+    stage.querySelector("#sceneCaption").textContent = mode === "steam" ? "Water is pumped, boiled, expanded through a turbine, then condensed." : "Air is compressed, heated, expanded through a turbine, then exhausted.";
   }));
 }
 
@@ -96,6 +234,12 @@ function renderLesson() {
   document.getElementById("lessonTitle").textContent = topic.title;
   document.getElementById("lessonLead").textContent = topic.lead;
   document.getElementById("lessonExplanation").textContent = topic.explanation;
+  document.getElementById("lessonDeepDive").innerHTML = `<small>CHAPTER ${activeChapter + 1} WALKTHROUGH</small><p>${chapterWalkthroughs[activeChapter]}</p><p class="section-focus"><strong>For this topic:</strong> ${topic.explanation}</p>`;
+  const example = workedExamples[topic.title];
+  document.getElementById("workedNote").innerHTML = example
+    ? `<details class="worked-example" open><summary>${example.title}</summary><p>${example.prompt}</p><ol>${example.steps.map(step => `<li>${step}</li>`).join("")}</ol><strong class="worked-result">${example.result}</strong></details>`
+    : `<div class="worked-example general-check"><small>CHECK THE IDEA</small><p>${topic.analogy}</p><strong class="worked-result">Key question: ${topic.keys[0][0]} — ${topic.keys[0][1]}</strong></div>`;
+  renderConceptAnimation();
   document.querySelector(".analogy-icon").textContent = topic.icon;
   document.querySelector(".analogy p").textContent = topic.analogy;
   document.getElementById("keyGrid").innerHTML = topic.keys.map(([term, text]) =>
@@ -354,7 +498,9 @@ document.getElementById("assistantForm").addEventListener("submit", async event 
   document.querySelector(".assistant-form button").disabled = true;
   const active = chapters[activeChapter].topics[activeTopic];
   const courseOutline = chapters.map((chapter, index) => `Chapter ${index + 1}: ${chapter.title}\n${chapter.topics.map(topic => `- ${topic.title}`).join("\n")}`).join("\n");
-  const systemPrompt = `You are Thermo Quest, a patient thermodynamics tutor for a student with little chemistry background. Explain in plain language, define symbols and units, use everyday examples, and break calculations into small steps. Correct misconceptions gently. Stay within applied thermodynamics. Course outline:\n${courseOutline}\nCurrent lesson: ${active.title}\n${active.lead}\n${active.explanation}`;
+  const activeExample = workedExamples[active.title];
+  const exampleContext = activeExample ? `${activeExample.title}\n${activeExample.prompt}\n${activeExample.steps.join("\n")}\n${activeExample.result}` : "No worked numerical example is attached to this topic.";
+  const systemPrompt = `You are Thermo Quest, a patient thermodynamics tutor for a student with little chemistry background. Explain in plain language, define symbols and units, use everyday examples, and break calculations into small steps. Correct misconceptions gently. Stay within applied thermodynamics and the supplied lecture-note scope. Course outline:\n${courseOutline}\nChapter walkthrough:\n${chapterWalkthroughs[activeChapter]}\nCurrent lesson: ${active.title}\n${active.lead}\n${active.explanation}\nWorked example:\n${exampleContext}`;
   const contents = [...assistantHistory, { role: "user", parts: [{ text: question }] }];
 
   try {
